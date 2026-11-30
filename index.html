@@ -1,1 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXTPLAY - 12 Juegos Gratis</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}body{background:#020a1e;color:#fff;font-family:'Inter',sans-serif;overflow-x:hidden}
+.led-left,.led-right{position:fixed;top:0;width:14px;height:100vh;z-index:100;background:linear-gradient(180deg,#00e5ff,#0066ff,#00a8ff,#00e5ff);background-size:100% 300%;animation:led 2.5s linear infinite;box-shadow:0 0 25px #00e5ff,0 0 60px #0066ff}.led-left{left:0}.led-right{right:0}
+@keyframes led{0%{background-position:0% 0%}100%{background-position:0% 300%}}
+.main{max-width:1280px;margin:0 auto;padding:0 28px;position:relative;z-index:1}
+header{display:flex;justify-content:space-between;align-items:center;padding:20px 0}.logo{font-family:'Orbitron',sans-serif;font-size:30px;font-weight:900}.logo span{color:#00e5ff;text-shadow:0 0 18px #00e5ff}
+nav{display:flex;gap:24px;font-weight:600;font-size:14px}nav a{color:#fff;text-decoration:none}
+.hero{text-align:center;padding:30px 0 16px}.hero h1{font-family:'Orbitron',sans-serif;font-size:clamp(36px,6vw,64px);line-height:1}.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px #00e5ff}.hero p{opacity:.7;margin:12px 0 20px}
+.search-wrap{max-width:680px;margin:0 auto;background:#071a3f;border:2px solid #123a7a;border-radius:999px;padding:6px 6px 6px 20px;display:flex}.search-wrap input{flex:1;background:transparent;border:none;outline:none;color:#fff;padding:13px 0;font-size:15px}.search-wrap button{background:linear-gradient(90deg,#0066ff,#00e5ff);border:none;color:#fff;padding:12px 24px;border-radius:999px;font-weight:800;cursor:pointer}
+.cats{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}.cat{background:#071a3f;border:1px solid #1a3a6a;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}.cat.active{background:#00a8ff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:16px;margin:16px 0 30px}
+.card{background:#04122e;border:1px solid #122a55;border-radius:18px;overflow:hidden;cursor:pointer;transition:.2s;position:relative}.card:hover{transform:translateY(-5px);border-color:#00e5ff;box-shadow:0 12px 30px rgba(0,229,255,.25)}
+.card-img{height:120px;display:flex;align-items:center;justify-content:center;font-size:46px;background:linear-gradient(135deg,#04122e,#0a2a6b)}.card-body{padding:12px}.card-body h3{font-size:14px}.card-body p{font-size:12px;opacity:.6;margin:4px 0 8px}.tag{background:#0a2a5a;color:#7fd8ff;font-size:11px;padding:3px 8px;border-radius:999px;font-weight:700}.live{position:absolute;top:8px;left:8px;background:#00e5ff;color:#020a1e;font-size:10px;font-weight:900;padding:3px 7px;border-radius:999px}
+h2.sec{font-family:'Orbitron',sans-serif;font-size:20px;margin:26px 0 10px}h2.sec b{color:#00e5ff}
+/* MODAL */
+.modal{display:none;position:fixed;inset:0;background:rgba(2,10,30,.94);z-index:200;align-items:center;justify-content:center;padding:12px}.modal.open{display:flex}
+.box{background:#04122e;border:2px solid #123a7a;border-radius:20px;padding:18px;width:100%;max-width:640px;max-height:94vh;overflow:auto;box-shadow:0 0 50px rgba(0,102,255,.5)}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.top h2{font-family:'Orbitron',sans-serif;font-size:20px}.close{background:#ff2e63;border:none;color:#fff;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:16px}
+.btn{background:linear-gradient(90deg,#0066ff,#00e5ff);border:none;color:#fff;padding:11px 18px;border-radius:999px;font-weight:800;cursor:pointer;margin:4px}.btn.sec{background:#071a3f;border:1px solid #1a3a6a}
+canvas{width:100%;height:auto;background:#020a1e;border-radius:12px;display:block;border:1px solid #0a2a5a}
+.center{text-align:center}.score{font-family:'Orbitron',sans-serif;color:#00e5ff;font-size:22px}
+.grid2{display:grid;gap:8px}.cell{background:#071a3f;border:1px solid #1a3a6a;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:24px;aspect-ratio:1}
+.mini-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.mini-grid .cell{font-size:30px}
+.tictac{display:grid;grid-template-columns:repeat(3,80px);gap:8px;justify-content:center}.tictac button{height:80px;font-size:36px;background:#071a3f;border:1px solid #1a3a6a;color:#fff;border-radius:12px;cursor:pointer}
+.g2048{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.g2048 div{background:#071a3f;height:64px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:22px;border-radius:10px}
+.mines{display:grid;grid-template-columns:repeat(8,1fr);gap:4px}.mines button{aspect-ratio:1;background:#071a3f;border:1px solid #1a3a6a;color:#fff;border-radius:6px;cursor:pointer;font-weight:700}
+.quiz-opt{display:block;width:100%;text-align:left;background:#071a3f;border:1px solid #1a3a6a;color:#fff;padding:12px;border-radius:12px;margin:6px 0;cursor:pointer}
+footer{text-align:center;opacity:.4;padding:30px;font-size:13px}
+@media(max-width:700px){nav{display:none}}
+</style>
+</head>
+<body>
+<div class="led-left"></div><div class="led-right"></div>
+<div class="main">
+<header><div class="logo">NEXT<span>PLAY</span>.</div><nav><a href="#">Inicio</a><a href="#">Nuevos</a><a href="#">Top 100</a></nav><button class="btn" onclick="openGame('snake')">▶ JUGAR AHORA</button></header>
+<section class="hero"><h1>JUEGA SIN<br><em>LÍMITES.</em></h1><p>12 juegos gratis en un solo sitio. Sin descargas.</p>
+<div class="search-wrap"><span>🔍&nbsp;</span><input id="search" placeholder="Busca snake, tetris, flappy..."><button onclick="buscar()">BUSCAR</button></div>
+<div class="cats" id="cats"><div class="cat active" onclick="filtrar(this,'todos')">🔥 Todos</div><div class="cat" onclick="filtrar(this,'accion')">⚡ Acción</div><div class="cat" onclick="filtrar(this,'puzzle')">🧩 Puzzle</div><div class="cat" onclick="filtrar(this,'clasico')">🏆 Clásicos</div><div class="cat" onclick="filtrar(this,'arcade')">🕹️ Arcade</div></div></section>
+<h2 class="sec">🔥 <b>TODOS LOS JUEGOS</b> - Haz clic y juega</h2>
+<div class="grid" id="grid"></div>
+<footer>NEXTPLAY © 2026 - 12 juegos • Hecho para gamers</footer>
+</div>
 
+<div class="modal" id="modal"><div class="box">
+<div class="top"><h2 id="mtitle">JUEGO</h2><button class="close" onclick="closeGame()">✕</button></div>
+<div id="mbody"></div>
+<div class="center" style="margin-top:12px"><button class="btn sec" onclick="closeGame()">← Volver a NEXTPLAY</button></div>
+</div></div>
+
+<script>
+const GAMES=[
+{id:'snake',n:'Snake Neon',e:'🐍',c:'accion',t:'Clásico',d:'Come y crece sin morderte'},
+{id:'tetris',n:'Tetris Neon',e:'🧱',c:'puzzle',t:'Puzzle',d:'Encaja piezas y rompe líneas'},
+{id:'memory',n:'Memory Match',e:'🃏',c:'puzzle',t:'Memoria',d:'Encuentra las parejas'},
+{id:'mines',n:'Buscaminas',e:'💣',c:'clasico',t:'Clásico',d:'Evita las bombas'},
+{id:'tictac',n:'Tres en Raya',e:'❌',c:'clasico',t:'2 Jugadores / IA',d:'Tú contra la IA'},
+{id:'flappy',n:'Flappy Neon',e:'🐤',c:'arcade',t:'Arcade',d:'Vuela sin chocar'},
+{id:'g2048',n:'2048',e:'🔢',c:'puzzle',t:'Puzzle',d:'Suma hasta 2048'},
+{id:'breakout',n:'Breakout',e:'🎾',c:'arcade',t:'Arcade',d:'Rompe todos los ladrillos'},
+{id:'quiz',n:'Quiz Gamer',e:'🧠',c:'puzzle',t:'Trivia',d:'¿Cuánto sabes de gaming?'},
+{id:'cars',n:'Coches Runner',e:'🏎️',c:'accion',t:'Carreras',d:'Esquiva y sobrevive'},
+{id:'rps',n:'Piedra Papel Tijera',e:'✂️',c:'clasico',t:'Clásico',d:'Racha contra la máquina'},
+{id:'tower',n:'Tower Defense',e:'🛡️',c:'accion',t:'Estrategia',d:'Defiende tu base'},
+];
+let curInterval=null;
+function render(){
+ document.getElementById('grid').innerHTML=GAMES.map(g=>`<div class="card" data-cat="${g.c}" data-n="${g.n.toLowerCase()}" onclick="openGame('${g.id}')"><span class="live">JUGABLE</span><div class="card-img">${g.e}</div><div class="card-body"><h3>${g.n}</h3><p>${g.d}</p><span class="tag">${g.t.toUpperCase()}</span></div></div>`).join('');
+}
+render();
+function filtrar(el,cat){document.querySelectorAll('.cat').forEach(c=>c.classList.remove('active'));el.classList.add('active');document.querySelectorAll('.card').forEach(cd=>cd.style.display=(cat==='todos'||cd.dataset.cat===cat)?'block':'none')}
+function buscar(){let q=document.getElementById('search').value.toLowerCase();document.querySelectorAll('.card').forEach(cd=>cd.style.display=cd.dataset.n.includes(q)?'block':'none')}
+document.getElementById('search').addEventListener('input',buscar);
+function closeGame(){document.getElementById('modal').classList.remove('open'); if(curInterval) clearInterval(curInterval); curInterval=null;}
+function openGame(id){
+ document.getElementById('modal').classList.add('open');
+ if(curInterval) clearInterval(curInterval);
+ const g=GAMES.find(x=>x.id===id); document.getElementById('mtitle').textContent=g.e+' '+g.n;
+ const B=document.getElementById('mbody');
+ if(id==='snake') snakeGame(B);
+ if(id==='tetris') tetrisGame(B);
+ if(id==='memory') memoryGame(B);
+ if(id==='mines') minesGame(B);
+ if(id==='tictac') tictacGame(B);
+ if(id==='flappy') flappyGame(B);
+ if(id==='g2048') game2048(B);
+ if(id==='breakout') breakoutGame(B);
+ if(id==='quiz') quizGame(B);
+ if(id==='cars') carsGame(B);
+ if(id==='rps') rpsGame(B);
+ if(id==='tower') towerGame(B);
+}
+
+// ===== 1 SNAKE =====
+function snakeGame(B){
+ B.innerHTML=`<div class="center"><div class="score">Puntos: <span id="sc">0</span> • Récord: <span id="bc">0</span></div><canvas id="cv" width="400" height="400"></canvas><br><button class="btn" onclick="snakeStart()">▶ EMPEZAR</button><p style="opacity:.6;font-size:12px;margin-top:8px">Flechas / WASD • Móvil: usa los botones</p><div style="display:flex;justify-content:center;gap:6px;margin-top:8px"><button class="btn sec" onclick="snakeDir(0,-1)">⬆️</button></div><div style="display:flex;justify-content:center;gap:6px"><button class="btn sec" onclick="snakeDir(-1,0)">⬅️</button><button class="btn sec" onclick="snakeDir(0,1)">⬇️</button><button class="btn sec" onclick="snakeDir(1,0)">➡️</button></div></div>`;
+ let cv=document.getElementById('cv'),ctx=cv.getContext('2d'),box=20,snake,food,dir,score;
+ window.snakeDir=(x,y)=>{if(x===-dir.x&&y===-dir.y)return;dir={x,y}};
+ window.snakeStart=()=>{snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir={x:1,y:0};score=0;food={x:15,y:10};draw();if(curInterval)clearInterval(curInterval);curInterval=setInterval(tick,130)};
+ function tick(){let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=20||h.y>=20||snake.some(s=>s.x===h.x&&s.y===h.y)){clearInterval(curInterval);alert('💀 Game Over! Puntos: '+score);return}snake.unshift(h);if(h.x===food.x&&h.y===food.y){score+=10;document.getElementById('sc').textContent=score;food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)}}else snake.pop();draw()}
+ function draw(){ctx.fillStyle='#020a1e';ctx.fillRect(0,0,400,400);ctx.fillStyle='#00e5ff';ctx.beginPath();ctx.arc(food.x*box+10,food.y*box+10,8,0,Math.PI*2);ctx.fill();snake.forEach((s,i)=>{ctx.fillStyle=i===0?'#00e5ff':'#2e86ff';ctx.fillRect(s.x*box+2,s.y*box+2,16,16)})}
+ snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir={x:1,y:0};food={x:15,y:10};draw();
+ document.onkeydown=e=>{if(e.key==='ArrowUp')snakeDir(0,-1);if(e.key==='ArrowDown')snakeDir(0,1);if(e.key==='ArrowLeft')snakeDir(-1,0);if(e.key==='ArrowRight')snakeDir(1,0)};
+}
+
+// ===== 2 TETRIS SIMPLIFICADO =====
+function tetrisGame(B){
+ B.innerHTML=`<div class="center"><div class="score">Puntos: <span id="ts">0</span></div><canvas id="cv" width="240" height="400"></canvas><br><button class="btn" onclick="tetStart()">▶ EMPEZAR</button><p style="opacity:.6;font-size:12px">⬅️➡️ mover • ⬇️ bajar • ⬆️ girar • Espacio caer</p></div>`;
+ let cv=document.getElementById('cv'),ctx=cv.getContext('2d'),cols=10,rows=20,cell=24,grid,cur,score=0;
+ const shapes=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[1,1,0],[0,1,1]],[[0,1,1],[1,1,0]]];
+ window.tetStart=()=>{grid=Array.from({length:rows},()=>Array(cols).fill(0));score=0;spawn();if(curInterval)clearInterval(curInterval);curInterval=setInterval(()=>{if(!move(0,1)) {lock();}},600);draw()};
+ function spawn(){let s=shapes[Math.floor(Math.random()*shapes.length)];cur={s,x:3,y:0,color:['#00e5ff','#0066ff','#ff2e63','#ffd700','#00ff88'][Math.floor(Math.random()*5)]};if(collide(0,0)) {clearInterval(curInterval);alert('Game Over! Puntos: '+score)}}
+ function collide(dx,dy,sh=cur.s){for(let y=0;y<sh.length;y++)for(let x=0;x<sh[y].length;x++)if(sh[y][x]){let nx=cur.x+x+dx,ny=cur.y+y+dy;if(nx<0||nx>=cols||ny>=rows||(ny>=0&&grid[ny][nx]))return true}return false}
+ function move(dx,dy){if(!collide(dx,dy)){cur.x+=dx;cur.y+=dy;draw();return true}return false}
+ function lock(){cur.s.forEach((row,y)=>row.forEach((v,x)=>{if(v&&cur.y+y>=0)grid[cur.y+y][cur.x+x]=cur.color}));grid=grid.filter(r=>!r.every(c=>c));while(grid.length<rows)grid.unshift(Array(cols).fill(0));if(grid.length<20)score+=100;document.getElementById('ts').textContent=score;spawn();draw()}
+ function draw(){ctx.fillStyle='#020a1e';ctx.fillRect(0,0,240,400);grid.forEach((r,y)=>r.forEach((c,x)=>{if(c){ctx.fillStyle=c;ctx.fillRect(x*cell+1,y*cell+1,cell-2,cell-2)}}));if(cur)cur.s.forEach((row,y)=>row.forEach((v,x)=>{if(v){ctx.fillStyle=cur.color;ctx.fillRect((cur.x+x)*cell+1,(cur.y+y)*cell+1,cell-2,cell-2)}}))}
+ document.onkeydown=e=>{if(!cur)return;if(e.key==='ArrowLeft')move(-1,0);if(e.key==='ArrowRight')move(1,0);if(e.key==='ArrowDown')move(0,1);if(e.key==='ArrowUp'){let ns=cur.s[0].map((_,i)=>cur.s.map(r=>r[i]).reverse());if(!collide(0,0,ns))cur.s=ns}if(e.key===' '){while(move(0,1)){}lock()}draw()};
+ grid=Array.from({length:rows},()=>Array(cols).fill(0));cur={s:shapes[0],x:3,y:0,color:'#00e5ff'};draw();
+}
+
+// ===== 3 MEMORY =====
+function memoryGame(B){
+ const em=['🐍','🏎️','⚽','👻','🤖','🌊','🔫','🧩'];let cards=[...em,...em].sort(()=>Math.random()-.5),first=null,lock=false,pairs=0,moves=0;
+ B.innerHTML=`<div class="center"><div class="score">Movimientos: <span id="mv">0</span> • Parejas: <span id="pr">0/8</span></div><div class="mini-grid" id="mem"></div><br><button class="btn" onclick="openGame('memory')">🔄 REINICIAR</button></div>`;
+ B.querySelector('#mem').innerHTML=cards.map((e,i)=>`<div class="cell" data-i="${i}" onclick="flipMem(this,${i})">❓</div>`).join('');
+ window.flipMem=(el,i)=>{if(lock||el.dataset.open)return;el.textContent=cards[i];el.dataset.open=1;el.style.background='#00a8ff';if(!first){first={el,i};return}moves++;document.getElementById('mv').textContent=moves;if(cards[first.i]===cards[i]){pairs++;document.getElementById('pr').textContent=pairs+'/8';first=null;if(pairs===8) setTimeout(()=>alert('🎉 ¡Ganaste en '+moves+' movimientos!'),200)}else{lock=true;let p=first;first=null;setTimeout(()=>{el.textContent='❓';el.dataset.open='';el.style.background='';p.el.textContent='❓';p.el.dataset.open='';p.el.style.background='';lock=false},700)}};
+}
+
+// ===== 4 BUSCAMINAS =====
+function minesGame(B){
+ let size=8,bombs=10,board=[],revealed=0;
+ B.innerHTML=`<div class="center"><div class="score">💣 10 bombas • Descubre todo sin explotar</div><div class="mines" id="mineGrid"></div><br><button class="btn" onclick="openGame('mines')">🔄 NUEVA PARTIDA</button></div>`;
+ board=Array(size*size).fill(0);let idx=[...Array(size*size).keys()].sort(()=>Math.random()-.5).slice(0,bombs);idx.forEach(i=>board[i]=-1);
+ for(let i=0;i<size*size;i++)if(board[i]!==-1){let c=0,x=i%size,y=Math.floor(i/size);for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){let nx=x+dx,ny=y+dy;if(nx>=0&&nx<size&&ny>=0&&ny<size&&board[ny*size+nx]===-1)c++}board[i]=c}
+ B.querySelector('#mineGrid').innerHTML=board.map((v,i)=>`<button onclick="revealMine(this,${i})">?</button>`).join('');
+ window.revealMine=(btn,i)=>{if(board[i]===-1){btn.textContent='💣';btn.style.background='#ff2e63';setTimeout(()=>alert('💥 ¡BOOM! Perdiste'),100);return}btn.textContent=board[i]||'';btn.style.background='#0a2a5a';btn.disabled=true;revealed++;if(revealed===size*size-bombs)alert('🎉 ¡Ganaste! Eres un crack')};
+}
+
+// ===== 5 TRES EN RAYA =====
+function tictacGame(B){
+ let b=Array(9).fill(''),over=false;
+ B.innerHTML=`<div class="center"><div class="score" id="tttMsg">Tu turno: ❌</div><div class="tictac" id="ttt"></div><br><button class="btn" onclick="openGame('tictac')">🔄 OTRA VEZ</button></div>`;
+ B.querySelector('#ttt').innerHTML=b.map((_,i)=>`<button onclick="playTtt(${i},this)"> </button>`).join('');
+ window.playTtt=(i,btn)=>{if(b[i]||over)return;b[i]='❌';btn.textContent='❌';if(check('❌')){document.getElementById('tttMsg').textContent='🎉 ¡GANASTE!';over=true;return}if(b.every(v=>v)){document.getElementById('tttMsg').textContent='🤝 Empate';over=true;return}let empty=b.map((v,idx)=>v?null:idx).filter(v=>v!==null);let ai=empty[Math.floor(Math.random()*empty.length)];b[ai]='⭕';B.querySelectorAll('.tictac button')[ai].textContent='⭕';if(check('⭕')){document.getElementById('tttMsg').textContent='🤖 Gana la IA';over=true}};
+ function check(p){const w=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];return w.some(c=>c.every(i=>b[i]===p))};
+}
+
+// ===== 6 FLAPPY =====
+function flappyGame(B){
+ B.innerHTML=`<div class="center"><div class="score">Puntos: <span id="fl">0</span></div><canvas id="cv" width="400" height="300"></canvas><br><button class="btn" onclick="flappyStart()">▶ EMPEZAR</button><p style="opacity:.6;font-size:12px">Haz clic o pulsa ESPACIO para volar</p></div>`;
+ let cv=document.getElementById('cv'),ctx=cv.getContext('2d'),y=150,vy=0,pipes=[],score=0,run=false;
+ window.flappyStart=()=>{y=150;vy=0;pipes=[];score=0;run=true;if(curInterval)clearInterval(curInterval);curInterval=setInterval(tick,20)};
+ function tick(){if(!run)return;vy+=0.5;y+=vy;if(pipes.length===0||pipes[pipes.length-1].x<200)pipes.push({x:400,gap:Math.random()*120+60});pipes.forEach(p=>p.x-=3);pipes=pipes.filter(p=>p.x>-40);let hit=pipes.some(p=>p.x<80&&p.x>30&&(y<p.gap||y>p.gap+90));if(y>290||y<0||hit){run=false;clearInterval(curInterval);alert('💀 Chocaste! Puntos: '+score);return}if(pipes[0]&&pipes[0].x===50){score++;document.getElementById('fl').textContent=score}draw()}
+ function draw(){ctx.fillStyle='#020a1e';ctx.fillRect(0,0,400,300);ctx.fillStyle='#00e5ff';pipes.forEach(p=>{ctx.fillRect(p.x,0,40,p.gap);ctx.fillRect(p.x,p.gap+90,40,300)});ctx.fillStyle='#ffd700';ctx.beginPath();ctx.arc(60,y,16,0,Math.PI*2);ctx.fill()}
+ cv.onclick=()=>vy=-8;document.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();vy=-8}};
+ draw();
+}
+
+// ===== 7 2048 =====
+function game2048(B){
+ let g=Array(16).fill(0),score=0;
+ function add(){let e=g.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)g[e[Math.floor(Math.random()*e.length)]]=Math.random()<.9?2:4}
+ add();add();
+ B.innerHTML=`<div class="center"><div class="score">Puntos: <span id="s2048">0</span></div><div class="g2048" id="g2048"></div><br><button class="btn" onclick="openGame('g2048')">🔄 REINICIAR</button><p style="opacity:.6;font-size:12px">Flechas / WASD para mover</p></div>`;
+ function draw(){document.getElementById('g2048').innerHTML=g.map(v=>`<div style="background:${v? '#00a8ff':'#071a3f'}">${v||''}</div>`).join('')}
+ function move(dir){let moved=false;for(let i=0;i<4;i++){let line=[];for(let j=0;j<4;j++){let idx=dir==='left'?i*4+j:dir==='right'?i*4+3-j:dir==='up'?j*4+i:j*4+i+12- (dir==='down'? (j*4):0);if(dir==='down') idx=(3-j)*4+i;line.push(g[idx])}let filtered=line.filter(v=>v);for(let k=0;k<filtered.length-1;k++)if(filtered[k]===filtered[k+1]){filtered[k]*=2;score+=filtered[k];filtered.splice(k+1,1)}while(filtered.length<4)filtered.push(0);for(let j=0;j<4;j++){let idx=dir==='left'?i*4+j:dir==='right'?i*4+3-j:dir==='up'?j*4+i:(3-j)*4+i;if(g[idx]!==filtered[j])moved=true;g[idx]=filtered[j]}}if(moved){add();document.getElementById('s2048').textContent=score;draw();if(g.includes(2048))alert('🎉 ¡LLEGASTE A 2048!')}}
+ document.onkeydown=e=>{if(e.key==='ArrowLeft')move('left');if(e.key==='ArrowRight')move('right');if(e.key==='ArrowUp')move('up');if(e.key==='ArrowDown')move('down')};
+ draw();
+}
+
+// ===== 8 BREAKOUT =====
+function breakoutGame(B){
+ B.innerHTML=`<div class="center"><div class="score">Ladrillos: <span id="br">0</span></div><canvas id="cv" width="400" height="300"></canvas><br><button class="btn" onclick="breakStart()">▶ EMPEZAR</button><p style="opacity:.6;font-size:12px">Mueve el ratón / flechas</p></div>`;
+ let cv=document.getElementById('cv'),ctx=cv.getContext('2d'),x=200,y=250,dx=3,dy=-3,px=160,bricks=[],run=false;
+ window.breakStart=()=>{x=200;y=250;dx=3;dy=-3;px=160;bricks=[];for(let r=0;r<3;r++)for(let c=0;c<6;c++)bricks.push({x:c*62+12,y:r*28+10,w:52,h:20,alive:true});run=true;if(curInterval)clearInterval(curInterval);curInterval=setInterval(tick,16)};
+ function tick(){if(!run)return;x+=dx;y+=dy;if(x<5||x>395)dx=-dx;if(y<5)dy=-dy;if(y>270&&x>px&&x<px+80)dy=-dy;if(y>295){run=false;clearInterval(curInterval);alert('💀 Perdiste');return}bricks.forEach(b=>{if(b.alive&&x>b.x&&x<b.x+b.w&&y>b.y&&y<b.y+b.h){b.alive=false;dy=-dy;document.getElementById('br').textContent=bricks.filter(bb=>!bb.alive).length}});if(bricks.every(b=>!b.alive)){run=false;clearInterval(curInterval);alert('🎉 ¡GANASTE!')};draw()}
+ function draw(){ctx.fillStyle='#020a1e';ctx.fillRect(0,0,400,300);ctx.fillStyle='#00e5ff';bricks.forEach(b=>{if(b.alive)ctx.fillRect(b.x,b.y,b.w,b.h)});ctx.fillStyle='#fff';ctx.fillRect(px,280,80,10);ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fill()}
+ cv.onmousemove=e=>{let r=cv.getBoundingClientRect();px=e.clientX-r.left-40};document.onkeydown=e=>{if(e.key==='ArrowLeft')px-=15;if(e.key==='ArrowRight')px+=15};
+ draw();
+}
+
+// ===== 9 QUIZ =====
+function quizGame(B){
+ const Q=[{q:'¿Qué significa FPS?',o:['Frames Por Segundo','Fútbol Por Siempre','Fast Play System'],a:0},{q:'¿En qué año salió Minecraft?',o:['2009','2015','2011'],a:0},{q:'¿Cuál es el juego más vendido?',o:['Minecraft','GTA V','Tetris'],a:0},{q:'¿Qué personaje dice "It\'s-a me"?',o:['Mario','Sonic','Link'],a:0}];
+ let i=0,pts=0;
+ function show(){if(i>=Q.length){B.innerHTML=`<div class="center"><h2 style="font-family:Orbitron">🎉 RESULTADO: ${pts}/${Q.length}</h2><p>${pts>=3?'¡Eres un gamer PRO!':'Sigue jugando en NEXTPLAY'}</p><br><button class="btn" onclick="openGame('quiz')">🔄 OTRA VEZ</button></div>`;return}B.innerHTML=`<div class="center"><div class="score">Pregunta ${i+1}/${Q.length} • Puntos ${pts}</div><h3 style="margin:14px 0">${Q[i].q}</h3>${Q[i].o.map((o,idx)=>`<button class="quiz-opt" onclick="ansQuiz(${idx})">${o}</button>`).join('')}</div>`}
+ window.ansQuiz=(idx)=>{if(idx===Q[i].a)pts++;i++;show()};show();
+}
+
+// ===== 10 COCHES RUNNER =====
+function carsGame(B){
+ B.innerHTML=`<div class="center"><div class="score">Puntos: <span id="carS">0</span></div><canvas id="cv" width="300" height="400"></canvas><br><button class="btn" onclick="carStart()">▶ EMPEZAR</button><p style="opacity:.6;font-size:12px">⬅️➡️ para esquivar</p></div>`;
+ let cv=document.getElementById('cv'),ctx=cv.getContext('2d'),px=120,obs=[],score=0,run=false;
+ window.carStart=()=>{px=120;obs=[];score=0;run=true;if(curInterval)clearInterval(curInterval);curInterval=setInterval(tick,30)};
+ function tick(){if(!run)return;if(Math.random()<.04)obs.push({x:[20,120,220][Math.floor(Math.random()*3)],y:-60});obs.forEach(o=>o.y+=6);obs=obs.filter(o=>o.y<420);if(obs.some(o=>o.y>300&&o.y<380&&o.x===px)){run=false;clearInterval(curInterval);alert('💥 ¡Choque! Puntos: '+score);return}score++;document.getElementById('carS').textContent=score;draw()}
+ function draw(){ctx.fillStyle='#020a1e';ctx.fillRect(0,0,300,400);ctx.fillStyle='#071a3f';ctx.fillRect(100,0,10,400);ctx.fillRect(190,0,10,400);ctx.fillStyle='#00e5ff';ctx.fillRect(px,300,60,80);ctx.fillStyle='#ff2e63';obs.forEach(o=>ctx.fillRect(o.x,o.y,60,80))}
+ document.onkeydown=e=>{if(e.key==='ArrowLeft')px=Math.max(20,px-100);if(e.key==='ArrowRight')px=Math.min(220,px+100)};
+ draw();
+}
+
+// ===== 11 PIEDRA PAPEL TIJERA =====
+function rpsGame(B){
+ let you=0,pc=0,streak=0;
+ B.innerHTML=`<div class="center"><div class="score">Tú: <span id="you">0</span> • Máquina: <span id="pc">0</span> • Racha: <span id="st">0</span></div><div id="rpsRes" style="font-size:50px;margin:16px">✊✋✌️</div><div><button class="btn" onclick="playRps('🪨')">🪨 Piedra</button><button class="btn" onclick="playRps('📄')">📄 Papel</button><button class="btn" onclick="playRps('✂️')">✂️ Tijera</button></div></div>`;
+ window.playRps=(p)=>{let opts=['🪨','📄','✂️'],c=opts[Math.floor(Math.random()*3)],res='';if(p===c)res='🤝 Empate';else if((p==='🪨'&&c==='✂️')||(p==='📄'&&c==='🪨')||(p==='✂️'&&c==='📄')){res='🎉 ¡GANAS!';you++;streak++}else{res='💀 Pierdes';pc++;streak=0}document.getElementById('rpsRes').innerHTML=`Tú ${p} vs ${c} Máquina<br><span style="font-size:20px">${res}</span>`;document.getElementById('you').textContent=you;document.getElementById('pc').textContent=pc;document.getElementById('st').textContent=streak};
+}
+
+// ===== 12 TOWER DEFENSE MINI =====
+function towerGame(B){
+ let money=100,lives=10,wave=1,enemies=[],towers=[],score=0;
+ B.innerHTML=`<div class="center"><div class="score">💰 <span id="mon">100</span> • ❤️ <span id="liv">10</span> • Oleada <span id="wv">1</span></div><canvas id="cv" width="400" height="300"></canvas><br><button class="btn" onclick="buyTower()">🛡️ Comprar Torre (50💰)</button><button class="btn" onclick="nextWave()">▶ SIGUIENTE OLEADA</button><p style="opacity:.6;font-size:12px">Haz clic en el canvas para poner la torre • Los enemigos van por el camino central</p></div>`;
+ let cv=document.getElementById('cv'),ctx=cv.getContext('2d');
+ window.buyTower=()=>{if(money>=50){money-=50;document.getElementById('mon').textContent=money;towers.push({x:50+Math.random()*300,y:40+Math.random()*200});draw();}else alert('No tienes dinero')};
+ window.nextWave=()=>{for(let i=0;i<3+wave;i++)enemies.push({x:-i*40,y:150,hp:20+wave*10});wave++;document.getElementById('wv').textContent=wave;if(curInterval)clearInterval(curInterval);curInterval=setInterval(tick,30)};
+ function tick(){enemies.forEach(e=>e.x+=2);towers.forEach(t=>{let target=enemies.find(e=>Math.abs(e.x-t.x)<80&&Math.abs(e.y-t.y)<80);if(target)target.hp-=0.5});enemies=enemies.filter(e=>e.hp>0);enemies.forEach(e=>{if(e.x>400){lives--;document.getElementById('liv').textContent=lives}});enemies=enemies.filter(e=>e.x<=400);if(lives<=0){clearInterval(curInterval);alert('💀 Tu base cayó. Oleada: '+wave);return}if(enemies.length===0){money+=20;document.getElementById('mon').textContent=money;clearInterval(curInterval)}draw()}
+ function draw(){ctx.fillStyle='#020a1e';ctx.fillRect(0,0,400,300);ctx.fillStyle='#071a3f';ctx.fillRect(0,130,400,40);towers.forEach(t=>{ctx.fillStyle='#00e5ff';ctx.beginPath();ctx.arc(t.x,t.y,16,0,Math.PI*2);ctx.fill()});enemies.forEach(e=>{ctx.fillStyle='#ff2e63';ctx.beginPath();ctx.arc(e.x,e.y,12,0,Math.PI*2);ctx.fill()})}
+ draw();
+}
+</script>
+</body>
+</html>
